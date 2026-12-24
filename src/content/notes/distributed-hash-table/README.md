@@ -1,4 +1,9 @@
-# Distributed hash table 分佈式哈希表
+---
+title: Distributed hash table 分佈式哈希表
+description: Chord 協議
+date: 2025-07-27
+tags: [資料結構, 分佈式系統]
+---
 
 ## Chord protocol 和弦協議
 
@@ -112,6 +117,3 @@ Finger Table in `N8`:
 ### Node 加入 / 刪除
 
 [Day 25 - Data Partitioning - Distributed Hash Table and Consistent Hashing - CHORD(下) - iT 邦幫忙::一起幫忙解決難題，拯救 IT 人的一天](https://ithelp.ithome.com.tw/articles/10226984)
-
-
-

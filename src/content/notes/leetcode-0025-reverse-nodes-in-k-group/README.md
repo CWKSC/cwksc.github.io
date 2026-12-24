@@ -1,4 +1,8 @@
-# 25. Reverse Nodes in k-Group
+---
+title: 25. Reverse Nodes in k-Group
+date: 2025-07-27
+tags: [LeetCode, Recursion]
+---
 
 k 個 node 一組，反轉順序
 
@@ -11,4 +15,3 @@ k 個 node 一組，反轉順序
 <iframe width="560" height="315" src="https://www.youtube.com/embed/fqf0ieMtuBQ?si=W9Am85AzoDv59Gzd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 動畫用 PowerPoint 做的
-

@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import zhu from '../assets/zhu.jpg';
+import { getWorks } from '../lib/entries';
+import { siteName } from '../lib/site';
+
+const works = await getWorks();
+/** 在文章或筆記裡面時，標出是哪一區。 */
+const current = (section: string) => (Astro.url.pathname.startsWith(section) ? 'true' : undefined);
+---
+
+<header class="wrap">
+  <a class="brand" href="/">
+    <Image src={zhu} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
+    {siteName}
+  </a>
+  <nav aria-label="主選單">
+    {works.length > 0 && <a href="/#works">作品</a>}
+    <a href="/#posts" aria-current={current('/posts/')}>文章</a>
+    <a href="/notes/" aria-current={current('/notes/')}>筆記</a>
+    <button id="theme" type="button" data-needs-script>
+      <span class="to-dark">深色</span>
+      <span class="to-light">淺色</span>
+    </button>
+  </nav>
+</header>
+
+<script>
+  import '../scripts/theme';
+</script>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+    padding-block: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-right: auto;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .brand img {
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  nav a {
+    line-height: 44px;
+    text-decoration: none;
+    text-underline-offset: 6px;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  nav a[aria-current] {
+    text-decoration: underline 2px var(--accent);
+  }
+
+  /* 最窄的手機也放得下一行 */
+  @media (width < 360px) {
+    header,
+    nav {
+      column-gap: 12px;
+    }
+  }
+
+  button {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* 按鈕寫的是按下去會變成什麼 */
+  :root[data-theme='dark'] .to-dark,
+  :root[data-theme='light'] .to-light {
+    display: none;
+  }
+</style>

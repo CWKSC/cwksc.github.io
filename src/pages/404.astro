@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { repository } from '../lib/site';
+---
+
+<Base title="找不到這一頁">
+  <main class="wrap page">
+    <h1 class="page-title">找不到這一頁</h1>
+    <p>舊的筆記搬到了 <a href={`${repository}/tree/main/archive`}>GitHub 上的 archive</a>。</p>
+  </main>
+</Base>
+
+<style>
+  p {
+    margin: 0;
+    font-size: 18px;
+  }
+</style>

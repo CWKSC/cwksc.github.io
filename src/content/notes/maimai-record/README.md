@@ -1,6 +1,8 @@
-# Record 紀錄
-
-
+---
+title: Record 紀錄
+date: 2025-07-27
+tags: [maimai]
+---
 
 ## 9/7/2025 - 14515
 

@@ -1,11 +1,9 @@
 ---
 title: 又一次重開博客
-description: 第一次是用 GitHub page + Jekyll，2020 年 ...
-# authors: cwksc
-tags: []
+description: 第三次了
+date: 2024-07-02
+tags: [想法]
 ---
-
-# 又一次重開博客
 
 最初是在知乎和 ithelp 上寫一些文章，目前已經開了三次
 
@@ -18,8 +16,6 @@ tags: []
 ## 第二次 - GitHub repository
 
 第二次是直接在 GitHub 開一個 [repository](https://github.com/CWKSC/simple_blog) ，just markdown ，2023 年的時候
-
-<!-- truncate -->
 
 > I am tired of building, maintaining a blog, finding pictures, and other things. Most of my time is spent on these tasks rather than writing articles. So I started a simple blog that only stores the content of my articles.
 

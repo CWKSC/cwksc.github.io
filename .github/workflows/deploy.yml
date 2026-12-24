@@ -1,79 +1,36 @@
-name: Build and deploy github pages
+name: 建置和部署
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   pull_request:
-    branches: ["main"]
-
-env:
-  DOCUSAURUS_IGNORE_SSG_WARNINGS: true
+    branches: [main]
 
 concurrency:
-  group: "pages-${{ github.ref }}"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     permissions:
       contents: read
-
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      # 安裝、跑 pnpm build、上傳 dist/；pnpm 的版本看 package.json 的 packageManager
+      - uses: withastro/action@v6
 
-      # https://github.com/pnpm/action-setup?tab=readme-ov-file#use-cache-to-reduce-installation-time
-      - uses: pnpm/action-setup@v4
-        name: Install pnpm
-        with:
-          version: 10
-          run_install: false
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: "pnpm"
-          cache-dependency-path: docusaurus-plus/pnpm-lock.yaml
-
-      - name: Cache .docusaurus and node_modules/.cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ./docusaurus-plus/.docusaurus
-            ./docusaurus-plus/node_modules/.cache
-          key: docusaurus-${{ runner.os }}-${{ hashFiles('docusaurus-plus/docusaurus.config.ts', 'docusaurus-plus/sidebars.ts') }}
-          restore-keys: |
-            docusaurus-${{ runner.os }}-
-
-      - name: Install dependencies
-        working-directory: ./docusaurus-plus
-        run: pnpm install
-
-      - name: Build
-        working-directory: ./docusaurus-plus
-        run: pnpm build
-
-      - name: Upload pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docusaurus-plus/build
-
-  # https://github.com/actions/deploy-pages
   deploy:
-    runs-on: ubuntu-latest
+    # PR 只建置，不部署
+    if: github.ref == 'refs/heads/main'
     needs: build
-
+    runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v5

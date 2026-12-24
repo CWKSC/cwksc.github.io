@@ -1,4 +1,8 @@
-# Tool 工具
+---
+title: Tool 工具
+date: 2025-07-27
+tags: [maimai]
+---
 
 ## Maimai net
 
@@ -51,4 +55,3 @@ https://rentry.org/adx_ios
 [maimai - 維基百科，自由的百科全書](https://zh.wikipedia.org/zh-hk/Maimai)
 
 日文攻略 wiki: [maimai　攻略wiki | Gamerch](https://gamerch.com/maimai/)
-

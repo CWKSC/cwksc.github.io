@@ -1,0 +1,25 @@
+---
+import type { Entry, Work } from '../lib/entries';
+import Row from './Row.astro';
+
+interface Props {
+  entries: (Entry | Work)[];
+  /** 這一頁或這一組的標籤，每一行不用再寫一次。 */
+  tag?: string;
+  dated?: boolean;
+}
+
+const { entries, tag, dated } = Astro.props;
+---
+
+<ul>
+  {entries.map((entry) => <Row entry={entry} tag={tag} dated={dated} />)}
+</ul>
+
+<style>
+  ul {
+    container-type: inline-size;
+    margin: 0;
+    padding: 0;
+  }
+</style>

@@ -1,4 +1,8 @@
-# Artifact item 神器
+---
+title: Artifact item 神器
+date: 2025-07-27
+tags: [TFT]
+---
 
 列表: https://www.metatft.com/items/artifact
 
@@ -65,4 +69,3 @@
 高馬力 莉莉亞 + 可疑風衣 + 保衛者之誓 + 寶石手套
 
 同樣思路可以用在其他角色 + 英雄專屬增幅裝置
-

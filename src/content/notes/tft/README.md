@@ -1,4 +1,8 @@
-# TFT 聯盟戰棋
+---
+title: TFT 聯盟戰棋
+date: 2025-07-27
+tags: [TFT]
+---
 
 ## 攻略網
 
@@ -29,4 +33,3 @@
 這個會有各種奇怪玩法
 
 [红毛怪游戏解说 - YouTube](https://www.youtube.com/@user-xq7md5fv5w/videos)
-

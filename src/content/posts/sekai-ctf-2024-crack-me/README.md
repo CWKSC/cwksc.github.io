@@ -1,11 +1,9 @@
 ---
-title: SekaiCTF 2024 - Reverse - Crack Me
-description: SekaiCTF 2024 一題 reverse，記錄一下，包括試錯經歷  
-# authors: cwksc
-tags: []
+title: "SekaiCTF 2024: Crack Me"
+description: 反編譯一個 React Native App，拿到 flag
+date: 2024-08-27
+tags: [CTF, reverse]
 ---
-
-# SekaiCTF 2024 - Reverse - Crack Me
 
 SekaiCTF 2024 一題 reverse，記錄一下，包括試錯經歷 
 
@@ -17,9 +15,7 @@ SekaiCTF 2024 一題 reverse，記錄一下，包括試錯經歷
 
 解壓縮時會看到重複覆蓋，確認或者跳過
 
-<!-- truncate -->
-
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/init-vscode-structure.jpg)
+![](./init-vscode-structure.jpg)
 
 看 source code 要用其他方法，例如：
 
@@ -33,11 +29,11 @@ SekaiCTF 2024 一題 reverse，記錄一下，包括試錯經歷
 
 本身有 `jre` 就 `jadx-gui-x.x.x-no-jre-win.exe`，沒有就 `jadx-gui-x.x.x-with-jre-win.zip`
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/jadx-gui-init.jpg)
+![](./jadx-gui-init.jpg)
 
 打開 `Source code`
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/jadx-gui-source-code.jpg)
+![](./jadx-gui-source-code.jpg)
 
 看 `SekaiCTF.CrackMe` 裏面的 code，它是動態加載
 
@@ -53,7 +49,7 @@ Google search how to reverse `React Native`：
 
 用一開始改副檔名 `unzip` 的方式，在 `assets` 找到 `index.android.bundle`
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/vscode-index-android-bundle.jpg)
+![](./vscode-index-android-bundle.jpg)
 
 先試一下用 [github.com/ben-sb/javascript-deobfuscator](https://github.com/ben-sb/javascript-deobfuscator) 反混淆
 
@@ -93,7 +89,7 @@ js-beautify .\index.android.bundle > main.js
 
 Search `sekai` 發現有趣的東西
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/vscode-search-sekai-first.jpg)
+![](./vscode-search-sekai-first.jpg)
 
 - `"admin@sekai.team"`
 
@@ -103,11 +99,11 @@ Search `sekai` 發現有趣的東西
 
 Search 其他字眼 (e.g `ctf`, `flag`, `crackme`, `validatePassword`) 發現：
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/vscode-search-validate-password.jpg)
+![](./vscode-search-validate-password.jpg)
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/vscode-search-config.jpg)
+![](./vscode-search-config.jpg)
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/vscode-search-firebase-api.jpg)
+![](./vscode-search-firebase-api.jpg)
 
 有驗證 function，有 config，有 firebase api key
 
@@ -150,7 +146,7 @@ var _ = {
 
 打開 [CyberChef](https://gchq.github.io/CyberChef/) 煮它（[此連結重現結果](https://gchq.github.io/CyberChef/#recipe=AES_Decrypt(%7B'option':'UTF8','string':'react_native_expo_version_47.0.0'%7D,%7B'option':'UTF8','string':'__sekaictf2023__'%7D,'CBC','Hex','Raw',%7B'option':'Hex','string':''%7D,%7B'option':'Hex','string':''%7D)&input=MDNhZmFhNjcyZmYwNzhjNjNkNWJkYjBlYTA4YmUxMmIwOWVhNTNlYTgyMmNkMmFjZWYzNmRhNWIyNzliOTUyNA)）
 
-![](./2024-08-27-sekai-ctf-2024-reverse-crack-me/chef-aes-get-password.jpg)
+![](./chef-aes-get-password.jpg)
 
 獲得密碼 `s3cr3t_SEKAI_P@ss`
 
@@ -226,4 +222,3 @@ SEKAI{15_React_N@71v3_R3v3rs3_H@RD???}
 > 很難閱讀（e.g. 係/嘅/咗/唔），就把他改回書面語了
 > 
 > (23/9/2024)
-

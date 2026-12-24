@@ -1,4 +1,8 @@
-# Separable 可分離, Homogeneous 齊次, Exact 恰當 Equation
+---
+title: Separable 可分離, Homogeneous 齊次, Exact 恰當 Equation
+date: 2025-07-27
+tags: [數學, ODE]
+---
 
 ## Content 內容:
 
@@ -289,4 +293,3 @@ $$
 x(y+4) &= C
 \end{align}
 $$
-

@@ -1,4 +1,8 @@
-# 124. Binary Tree Maximum Path Sum
+---
+title: 124. Binary Tree Maximum Path Sum
+date: 2025-07-27
+tags: [LeetCode, Recursion]
+---
 
 Binary tree 最大路徑總和
 
@@ -17,4 +21,3 @@ Recursion 找左右子樹的 max sum
 ---
 
 https://www.threads.net/@cwksc/post/DEueFqYBidB
-

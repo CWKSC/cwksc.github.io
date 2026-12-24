@@ -1,4 +1,8 @@
-# 127. Word Ladder
+---
+title: 127. Word Ladder
+date: 2025-07-27
+tags: [LeetCode, BFS]
+---
 
 https://www.threads.net/@cwksc/post/DEzmLr0huqV
 
@@ -106,4 +110,3 @@ LeetCode 應該要再加一些Test case 在這題（
     "ab*" : ["abc"],
 }  
 ```
-

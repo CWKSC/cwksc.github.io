@@ -1,0 +1,131 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import katexCss from 'katex/dist/katex.min.css?url';
+import Comments from '../../components/Comments.astro';
+import Base from '../../layouts/Base.astro';
+import { getNotes, getPosts, isoDate, tagUrl } from '../../lib/entries';
+import '../../styles/prose.css';
+
+export const getStaticPaths = (async () =>
+  [...(await getPosts()), ...(await getNotes())].map((entry) => ({
+    params: { collection: entry.collection, id: entry.id },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { title, description, date, updated, tags } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(({ depth }) => depth === 2);
+const hasSections = sections.length > 1; // 只有一段就不用目錄
+const hasMath = entry.rendered?.html.includes('class="katex');
+
+// 筆記的標題常常很短（Record、Term），分頁和搜尋結果要加上主題才看得懂
+const topic = tags[0];
+const showTopic = entry.collection === 'notes' && !title.toLowerCase().includes(topic.toLowerCase());
+---
+
+<Base title={showTopic ? `${title} - ${topic}` : title} description={description} type="article">
+  {hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
+
+  <main class="wrap page">
+    <p class="meta mono">
+      <time datetime={isoDate(date)}>{isoDate(date)}</time>
+      {updated && <>（<time datetime={isoDate(updated)}>{isoDate(updated)}</time> 更新）</>}
+      {tags.map((tag) => <>, <a href={tagUrl(tag)}>{tag}</a></>)}
+    </p>
+    <h1 class="page-title">{title}</h1>
+    <div class:list={['columns', { 'has-sections': hasSections }]}>
+      {
+        hasSections && (
+          <nav aria-label="這篇的段落">
+            <details>
+              <summary>目錄</summary>
+              {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+            </details>
+          </nav>
+        )
+      }
+      <div>
+        <article class="prose"><Content /></article>
+        <Comments />
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .meta {
+    margin: 0 0 12px;
+    color: var(--mute);
+  }
+  .meta a {
+    padding-block: 12px; /* 字很小，手指要按得到 */
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px 56px;
+  }
+
+  nav {
+    align-self: start;
+    border-top: 2px solid var(--ink);
+    font-size: 15px;
+  }
+  summary,
+  nav a {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  nav :focus-visible {
+    outline-offset: -2px; /* 目錄會捲動，框畫在外面會被切掉 */
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+' / '';
+    font: 20px/24px var(--mono);
+  }
+  [open] > summary::after {
+    content: '−' / '';
+  }
+
+  /* 夠寬的時候，目錄放在左邊，跟著捲動 */
+  @media (width >= 920px) {
+    .has-sections {
+      grid-template-columns: 170px minmax(0, 1fr);
+    }
+    nav {
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+
+    /* 也不用收起來。舊的瀏覽器不支援，就留著按鈕 */
+    @supports selector(::details-content) {
+      summary {
+        display: none;
+      }
+      details::details-content {
+        content-visibility: visible;
+      }
+    }
+  }
+</style>

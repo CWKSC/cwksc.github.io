@@ -1,0 +1,90 @@
+---
+import { entryUrl, isoDate, type Entry, type Work } from '../lib/entries';
+
+interface Props {
+  entry: Entry | Work;
+  /** 這一頁或這一組的標籤，每一行不用再寫一次。 */
+  tag?: string;
+  dated?: boolean;
+}
+
+const { entry, tag: shared, dated = true } = Astro.props;
+const { title, description, date, tags } = entry.data;
+const shownTags = tags.filter((tag) => tag !== shared);
+const find = [title, description, ...tags].join(' ').toLowerCase();
+---
+
+<li data-find={find} data-kind={entry.collection}>
+  <a href={entryUrl(entry)}>
+    {dated && <time class="mono" datetime={isoDate(date)}>{isoDate(date).slice(0, 7)}</time>}
+    <span class="title">{title}</span>
+    {description && <span class="about">{description}</span>}
+    {/* 沒有標籤也留著位置，每一行的摘要才會對齊 */}
+    <span class="tags mono">{shownTags.join(', ')}</span>
+  </a>
+</li>
+
+<style>
+  li {
+    list-style: none;
+  }
+
+  /* 手機上由上往下排。寬度看列表自己（Rows.astro），因為筆記頁的列表左邊還有一欄主題 */
+  a {
+    display: grid;
+    align-items: baseline;
+    gap: 2px 24px;
+    padding: var(--row-space, 18px) 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  a:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  time {
+    flex: 0 0 96px;
+    color: var(--mute);
+  }
+  .title {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-size: 20px;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .about {
+    flex: 1 1 300px;
+    min-width: 0;
+    color: var(--mute);
+  }
+  .tags {
+    flex: 0 0 200px;
+    min-width: 0;
+  }
+
+  /* 排不下一行：摘要放在標題下面，標籤留在最右邊 */
+  @container (width >= 540px) {
+    a {
+      grid-template-columns: minmax(0, 1fr) 160px;
+    }
+    a:has(time) {
+      grid-template-columns: 96px minmax(0, 1fr) 160px;
+    }
+    .about {
+      grid-column: -3 / -2;
+    }
+    .tags {
+      grid-row: 1;
+      grid-column: -2 / -1;
+    }
+  }
+
+  /* 全部一行 */
+  @container (width >= 900px) {
+    a {
+      display: flex;
+    }
+  }
+</style>

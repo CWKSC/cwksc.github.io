@@ -1,4 +1,8 @@
-# 85. Maximal Rectangle
+---
+title: 85. Maximal Rectangle
+date: 2025-07-27
+tags: [LeetCode, 單調棧]
+---
 
 0 1 Matrix 中 1 的最大長方形面積
 
@@ -21,5 +25,3 @@ max (left - right) * height
 用 Monotonic Stack 找最大長方形面積
 
 但這要原本已經知道這個做法
-
-

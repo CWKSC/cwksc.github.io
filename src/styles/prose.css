@@ -1,0 +1,154 @@
+/* Markdown 內文。旁註在 .prose 底下是 aside.remark，由 rehype-margin-notes 產生 */
+.prose {
+  min-width: 0;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.prose :is(p, ul, ol, blockquote, pre, table, hr) {
+  margin: 0 0 20px;
+}
+
+.prose :is(h2, h3, h4) {
+  margin: 28px 0 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.prose h2 {
+  font-size: 26px;
+}
+.prose h3 {
+  font-size: 21px;
+}
+.prose h4 {
+  font-size: 17px;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.prose li > :is(p, ul, ol) {
+  margin-bottom: 0;
+}
+
+.prose blockquote {
+  padding-left: 20px;
+  border-left: 2px solid var(--line);
+  color: var(--mute);
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose code {
+  padding: 2px 5px;
+  background: var(--code);
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+.prose pre {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: normal;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose :is(th, td) {
+  padding: 8px 20px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* 高解析的圖解用 <div class="h-250"> 包住，維持一樣的比例 */
+.prose .h-100 img {
+  width: auto;
+  max-height: 100px;
+}
+.prose .h-250 img {
+  width: auto;
+  max-height: 250px;
+}
+.prose .h-350 img {
+  width: auto;
+  max-height: 350px;
+}
+
+.prose iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  aspect-ratio: 16 / 9;
+}
+
+.prose .katex-display {
+  padding-block: 2px 6px; /* 下面多留一點，捲軸才不會蓋到最後一行 */
+  overflow: auto hidden;
+}
+/* KaTeX 的編號浮在最右邊，螢幕窄就會疊到公式。
+   右邊留一格給編號，左邊有空間才留一樣寬，讓公式在正中間；真的太寬才捲 */
+.prose .katex-display > .katex:has(> .katex-html > .tag) {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3em) minmax(max-content, 1fr) 2.3em;
+}
+.prose .katex-display > .katex > .katex-html:has(> .tag) {
+  grid-column: 2;
+}
+.prose .katex-display > .katex > .katex-html > .tag {
+  right: calc(2px - 2.3em); /* 編號會往右多凸 2px，不收進來就一直有捲軸 */
+}
+
+.prose .remark {
+  margin-bottom: 24px;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.prose .remark > :last-child {
+  margin-bottom: 0;
+}
+
+/* 夠寬的時候，旁註放在它那一段的右邊 */
+@media (width >= 1040px) {
+  .prose {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 200px;
+    column-gap: 48px;
+    max-width: none;
+  }
+  .prose > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .prose > .remark {
+    grid-column: 2;
+  }
+}

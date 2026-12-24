@@ -1,4 +1,8 @@
-# 115. Distinct Subsequences
+---
+title: 115. Distinct Subsequences
+date: 2025-07-27
+tags: [LeetCode, DP]
+---
 
 返回 s 等於 t 的 subsequences 子序列數目
 
@@ -13,4 +17,3 @@ dfs(i + 1, j + 1) 是拿這個字元
 下面 Top Down DP
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/G2-__PAq2kQ?si=pMpydRMRRsGyvBBQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-

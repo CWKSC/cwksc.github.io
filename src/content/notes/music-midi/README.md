@@ -1,4 +1,8 @@
-# MIDI
+---
+title: MIDI
+date: 2025-07-27
+tags: [音樂]
+---
 
 ## Generate MIDI in python
 
@@ -18,5 +22,3 @@
 ## Audio to MIDI
 
 [spotify/basic-pitch: A lightweight yet powerful audio-to-MIDI converter with pitch bend detection](https://github.com/spotify/basic-pitch)
-
-

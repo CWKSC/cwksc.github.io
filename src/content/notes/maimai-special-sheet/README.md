@@ -1,4 +1,8 @@
-# Sheet 特殊譜面
+---
+title: Sheet 特殊譜面
+date: 2025-07-27
+tags: [maimai]
+---
 
 ## Future lv12+ POPS＆ANIME
 
@@ -86,5 +90,4 @@ wiki: https://maimai.fandom.com/zh/wiki/初音ミクの消失?variant=zh-hk
 
 譜面: https://www.youtube.com/watch?v=c-aOZYi-lJI
 
-手元: https://www.youtube.com/watch?v=4OqzBQDPflU 
-
+手元: https://www.youtube.com/watch?v=4OqzBQDPflU

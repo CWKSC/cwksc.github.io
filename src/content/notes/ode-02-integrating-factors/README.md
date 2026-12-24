@@ -1,4 +1,8 @@
-# Integrating Factors 積分因子
+---
+title: Integrating Factors 積分因子
+date: 2025-07-27
+tags: [數學, ODE]
+---
 
 若果 $M(x, y) dx + N(x, y) dy = 0$ 中
 

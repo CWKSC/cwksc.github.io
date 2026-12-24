@@ -1,4 +1,8 @@
-# 4. Median of Two Sorted Arrays
+---
+title: 4. Median of Two Sorted Arrays
+date: 2025-07-27
+tags: [LeetCode, 二分搜索]
+---
 
 [Median of Two Sorted Arrays - LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/description/)
 
@@ -57,6 +61,4 @@ Edge case
 
 其中一個 array 完全大於另一個 array
 
-檢測頭尾  
-
-
+檢測頭尾

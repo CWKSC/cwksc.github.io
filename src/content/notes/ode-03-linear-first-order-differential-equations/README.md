@@ -1,4 +1,8 @@
-# Linear First Order Differential Equations 線性一階微分方程式
+---
+title: Linear First Order Differential Equations 線性一階微分方程式
+date: 2025-07-27
+tags: [數學, ODE]
+---
 
 線性微分方程式形式如下：
 

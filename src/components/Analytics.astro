@@ -1,0 +1,21 @@
+---
+const id = 'G-GBSQ65QYN5';
+const { hostname } = Astro.site!;
+---
+
+{/* 只在正式網站統計，本機預覽不算 */}
+<script is:inline define:vars={{ id, hostname }}>
+  if (location.hostname === hostname) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.append(script);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  }
+</script>

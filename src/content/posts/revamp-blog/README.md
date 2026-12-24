@@ -1,17 +1,15 @@
 ---
 title: 重構博客底層
-description: 重構博客底層
-authors: cwksc
-tags: []
+description: 每次寫文章都是在重構博客
+date: 2025-07-27
+tags: [pnpm, CI]
 ---
-
-# 重構博客底層
 
 超好笑，每次寫文章都是在重構博客
 
 沒有心力寫文章，但是有心力重構（
 
-上年 [又一次重開博客](https://cwksc.github.io/docusaurus-plus/blog/2024/07/02/first-post/) 講的就是重開了三次博客
+上年 [又一次重開博客](https://cwksc.github.io/posts/first-post/) 講的就是重開了三次博客
 
 從 Jekyll (2020) -> GitHub repository (2023) -> 最後選用 Docusaurus (2024)
 
@@ -29,9 +27,7 @@ tags: []
 
 最近（2025 年 7 月）升 3.8.0 版本，GitHub Actions 失敗了
 
-![](./2025-07-27-revamp-blog/github-action-error.png)
-
-<!-- truncate -->
+![](./github-action-error.png)
 
 ```javascript font-size="2"
 [cause]: [Error: EBUSY: resource busy or locked, rmdir '/workspace/docusaurus-plus/build'] {
@@ -90,7 +86,7 @@ const config = {
 
 #### GitHub Actions 緩存
 
-[deploy.yml](https://github.com/CWKSC/cwksc.github.io/blob/main/.github/workflows/deploy.yml)
+[deploy.yml](https://github.com/CWKSC/cwksc.github.io/blob/7803517816df09306cb1fffc80358fa9694d9803/.github/workflows/deploy.yml)
 
 根據 [pnpm/action-setup](https://github.com/pnpm/action-setup?tab=readme-ov-file#use-cache-to-reduce-installation-time), 緩存 `pnpm`
 

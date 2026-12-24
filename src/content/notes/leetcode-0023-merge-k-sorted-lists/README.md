@@ -1,4 +1,8 @@
-# 23. Merge k Sorted Lists
+---
+title: 23. Merge k Sorted Lists
+date: 2025-07-27
+tags: [LeetCode, Priority Queue]
+---
 
 這條不應該是 Hard 吧
 
@@ -23,4 +27,3 @@ Pop 出來再把 next node push 進去
 ---
 
 Merge Sort 就兩個兩個合併
-

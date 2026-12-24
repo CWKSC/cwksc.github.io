@@ -1,4 +1,8 @@
-# 10. Regular Expression Matching
+---
+title: 10. Regular Expression Matching
+date: 2025-07-27
+tags: [LeetCode, DP]
+---
 
 實現簡化版 Regex，只支援 . *
 
@@ -71,4 +75,3 @@ DP 的部分
 - `("a", "a*b*a")`
 - `("a", "b*a")`
 - `("a", "a")`
-

@@ -1,4 +1,8 @@
-# Term 術語
+---
+title: Term 術語
+date: 2025-07-27
+tags: [maimai]
+---
 
 [【情報】maimai 用語彙整 @maimai 哈啦板 - 巴哈姆特](https://forum.gamer.com.tw/C.php?bsn=21890&snA=747)
 
@@ -17,5 +21,3 @@
 ## 縱連
 
 同一位置快速連續 Tap
-
-

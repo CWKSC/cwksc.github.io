@@ -1,4 +1,8 @@
-# 174. Dungeon Game
+---
+title: 174. Dungeon Game
+date: 2025-07-27
+tags: [LeetCode, DP]
+---
 
 https://www.threads.net/@cwksc/post/DEwuYvWB6pg
 

@@ -1,4 +1,8 @@
-# Record 個人紀錄
+---
+title: Record 個人紀錄
+date: 2025-07-27
+tags: [TFT]
+---
 
 ## S12 最後成績
 
@@ -49,4 +53,3 @@
 ![](./image/s5.5-sion-1211-ad.png)
 
 ![](./image/s5.5-kha-zix-13612-damage.png)
-

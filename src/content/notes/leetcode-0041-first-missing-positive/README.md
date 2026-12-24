@@ -1,4 +1,8 @@
-# 41. First Missing Positive
+---
+title: 41. First Missing Positive
+date: 2025-07-27
+tags: [LeetCode]
+---
 
 尋找列表中不存在的最小正整數
 
@@ -48,5 +52,4 @@ nums[abs(n) - 1] *= -1
 
 所以把數值設定為 - len(nums) - 1
 
-去代表存在  
-
+去代表存在

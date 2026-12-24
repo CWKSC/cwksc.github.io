@@ -1,4 +1,8 @@
-# Shortcut 操作快捷鍵
+---
+title: Shortcut 操作快捷鍵
+date: 2025-07-27
+tags: [TFT]
+---
 
 [TFT 快捷鍵指南 - TFT.OP.GG](https://tft.op.gg/game-guide/hotkeys?hl=zh_TW)
 
@@ -9,5 +13,3 @@
 - F 購買經驗值
 
 - W 部署至戰場/返回至備選區
-
-

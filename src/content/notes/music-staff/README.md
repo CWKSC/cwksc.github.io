@@ -1,4 +1,8 @@
-# Staff 五線譜
+---
+title: Staff 五線譜
+date: 2025-07-27
+tags: [音樂]
+---
 
 [五線譜：一次搞懂所有你該知道的、基本的事情](https://nicechord.com/post/notation-essentials/)
 

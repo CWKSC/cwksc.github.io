@@ -1,4 +1,8 @@
-# Mechanism 機制 / Version update 版本更新
+---
+title: Mechanism 機制 / Version update 版本更新
+date: 2025-07-27
+tags: [TFT]
+---
 
 一些更新後跟機制相關的紀錄
 
