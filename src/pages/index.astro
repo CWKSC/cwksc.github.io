@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import zhu from '../assets/zhu.jpg';
+import Find from '../components/Find.astro';
+import Rows from '../components/Rows.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, getWorks, newestFirst } from '../lib/entries';
+import { tagline } from '../lib/site';
+import '../styles/prose.css';
+
+const posts = await getPosts();
+const works = await Promise.all((await getWorks()).map(async (work) => ({ work, ...(await render(work)) })));
+
+// 有作品以後，列表才會混在一起，也才需要選種類
+const entries = [...works.map(({ work }) => work), ...posts].sort(newestFirst);
+const kinds: [string, string][] = works.length > 0 ? [['works', '作品'], ['posts', '文章']] : [];
+---
+
+<Base description={tagline}>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="words">
+          <h1>{tagline.split(/(?<=，)/).map((part) => <span>{part}</span>)}</h1>
+          <p>軟體工程師。學過的、試過的，都記在這裡。</p>
+        </div>
+        <Image src={zhu} alt="毛筆寫的朱字" widths={[580, 920]} sizes="(width >= 1068px) 580px, (width >= 640px) 55vw, 100vw" priority />
+      </div>
+    </section>
+
+    {
+      works.length > 0 && (
+        <section id="works" class="works wrap">
+          {works.map(({ work, Content }) => (
+            <article id={work.id} class="prose">
+              <h2>{work.data.title}</h2>
+              <p>{work.data.description}</p>
+              <Content />
+            </article>
+          ))}
+        </section>
+      )
+    }
+
+    <section id="posts" class="list wrap">
+      <Find placeholder="reverse" kinds={kinds}>
+        <Rows entries={entries} />
+      </Find>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    background: #000000;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .words {
+    padding: 32px 0 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(min(32px, 9.4vw), 4.6vw, 56px); /* 9.4vw：最窄的手機上，後半句也剛好一行 */
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h1 span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .words p {
+    margin: 12px 0 0;
+    font-size: 17px;
+    text-wrap: balance;
+  }
+
+  /* 手機上筆畫從螢幕左邊進來、右邊出去，上下只留一點黑邊 */
+  .hero img {
+    display: block;
+    width: 100vw;
+    height: auto;
+    margin-inline: calc(50% - 50vw);
+    aspect-ratio: 920 / 660;
+    object-fit: cover;
+    object-position: 50% 48%;
+  }
+
+  @media (width >= 640px) {
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, 580px);
+      align-items: center;
+    }
+    .words {
+      padding: 48px 0 32px;
+    }
+    .words p {
+      margin-top: 16px;
+      font-size: 18px;
+    }
+    .hero img {
+      width: 100%;
+      margin-inline: 0;
+      aspect-ratio: 920 / 800;
+      object-position: 50% 30%;
+      mask-image: linear-gradient(to right, transparent, #000000 22%, #000000 90%, transparent);
+    }
+  }
+
+  .works {
+    padding-top: 48px;
+  }
+
+  .list {
+    padding-block: 32px 72px;
+  }
+  @media (width >= 640px) {
+    .list {
+      padding-top: 48px;
+    }
+  }
+</style>

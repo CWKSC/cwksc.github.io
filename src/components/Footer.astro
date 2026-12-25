@@ -1,0 +1,39 @@
+---
+import { github, repository, siteName } from '../lib/site';
+---
+
+<footer>
+  <div class="wrap">
+    <span>© {new Date().getFullYear()} {siteName}</span>
+    <div class="links">
+      <a href={github}>GitHub</a>
+      <a href="/rss.xml">RSS</a>
+      <a href={repository}>這個網站的原始碼</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--accent-fill);
+    color: #ffffff;
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 32px;
+    line-height: 44px;
+  }
+  .wrap {
+    padding-block: 24px;
+  }
+  .links {
+    gap: 0 28px;
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+  }
+</style>

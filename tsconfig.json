@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "archive"],
+  "compilerOptions": {
+    // src/scripts/ 的檔案沒有 import，也要當成模組
+    "moduleDetection": "force"
+  }
+}

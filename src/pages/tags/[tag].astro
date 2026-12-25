@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Rows from '../../components/Rows.astro';
+import Base from '../../layouts/Base.astro';
+import { getEntriesByTag } from '../../lib/entries';
+
+export const getStaticPaths = (async () =>
+  [...(await getEntriesByTag())].map(([tag, entries]) => ({
+    params: { tag },
+    props: { entries },
+  }))) satisfies GetStaticPaths;
+
+const { tag } = Astro.params;
+const { entries } = Astro.props;
+---
+
+<Base title={tag}>
+  <main class="wrap page">
+    <h1 class="page-title">{tag}</h1>
+    <Rows entries={entries} tag={tag} />
+  </main>
+</Base>

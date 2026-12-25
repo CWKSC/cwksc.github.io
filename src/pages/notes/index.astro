@@ -1,0 +1,84 @@
+---
+import Find from '../../components/Find.astro';
+import Rows from '../../components/Rows.astro';
+import Base from '../../layouts/Base.astro';
+import { getTopics } from '../../lib/entries';
+
+const topics = await getTopics();
+---
+
+<Base title="筆記">
+  <main class="wrap page">
+    <h1 class="page-title">筆記</h1>
+    <Find placeholder="leetcode">
+      {
+        topics.map(([topic, notes]) => (
+          <section data-group>
+            <h2>{topic}</h2>
+            <Rows entries={notes} tag={topic} dated={false} />
+          </section>
+        ))
+      }
+    </Find>
+  </main>
+</Base>
+
+<style>
+  section {
+    --row-space: 10px; /* 筆記很多，行距比首頁小 */
+    margin-top: 40px;
+    border-top: 2px solid var(--ink);
+  }
+
+  /* 往下捲時主題留在上面，才知道「Record」「Tool」是哪個主題的 */
+  h2 {
+    position: sticky;
+    top: 0;
+    z-index: 1; /* 較舊的 Safari 和 Firefox 會把列表（container）疊在上面 */
+    align-self: start;
+    margin: 0;
+    padding: var(--row-space) 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* 用鍵盤往回移動時，不會停在主題底下被蓋住 */
+  section :global(a) {
+    scroll-margin-top: 48px;
+  }
+
+  @media (width < 920px) {
+    section {
+      overflow-y: clip; /* 裁掉 h2::before 超出這個主題的部分 */
+      isolation: isolate; /* 沒有這行，Safari 不會把 h2::before 畫到狀態列後面 */
+    }
+    /* iPhone 的 Safari 在狀態列後面也會顯示網頁，要蓋住捲上去的列表，不然字會從主題上面冒出來 */
+    h2::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 100%;
+      height: 100vh;
+      background: var(--bg);
+    }
+    /* 焦點框畫在裡面，不會被主題蓋住或裁掉 */
+    section :global(a:focus-visible) {
+      outline-offset: -2px;
+    }
+  }
+
+  @media (width >= 920px) {
+    section {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      column-gap: 56px;
+    }
+    h2 {
+      border-bottom: 0;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+  }
+</style>
